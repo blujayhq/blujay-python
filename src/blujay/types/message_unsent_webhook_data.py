@@ -26,29 +26,29 @@ class MessageUnsentWebhookData(UncheckedBaseModel):
     chat_id: ChatId
     chat_type: typing.Optional[ChatType] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
+    Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
     """
 
     group_display_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
+    The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
     """
 
     recipient: typing.Optional[MessageWebhookRecipient] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`, on a message you sent in a direct chat. Who it went to. Omitted for a group chat, and when the address can't be read.
+    Who a message you sent in a direct chat went to. Omitted for a group chat, and when the address can't be read.
     """
 
     phone_number_id: PhoneNumberId
     contact_id: typing.Optional[ContactId] = pydantic.Field(default=None)
     """
-    The contact in a direct chat. For a message you received, its contact; from payload version `2026-10-03` also for a message you sent, the same as `recipient.contact_id`.
+    The contact in a direct chat. For a message you received, its contact; for a message you sent, the same as `recipient.contact_id`.
     """
 
     sender: typing.Optional[MessageSender] = None
     team_member_id: typing.Optional[MessageTeamMemberId] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. The teammate who sent the message; null for a contact's message.
+    The teammate who sent the message; null for a contact's message.
     """
 
     unsent_at: dt.datetime

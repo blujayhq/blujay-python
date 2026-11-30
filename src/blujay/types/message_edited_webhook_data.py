@@ -18,36 +18,36 @@ from .phone_number_id import PhoneNumberId
 
 class MessageEditedWebhookData(UncheckedBaseModel):
     """
-    An iMessage was edited. It can be a message your workspace sent (from the API, the app or anywhere else in Blujay) or a contact's message. Includes the current text and the message fields for the subscription's payload version. Earlier versions are never included; read them with `GET /v1/messages/{message_id}?include=edit_history`. A message someone sent you includes `contact_id` (a contact in a direct chat) and `sender` (group chats, direct senders who aren't contacts, and from `2026-10-03` a contact's direct messages too), as in `message.received`.
+    An iMessage was edited. It can be a message your workspace sent (from the API, the app or anywhere else in Blujay) or a contact's message. Includes the current text and the same message fields as the other message events. Earlier versions of the text are never included; read them with `GET /v1/messages/{message_id}?include=edit_history`. A message someone sent you includes `contact_id` (a contact in a direct chat) and `sender` (group chats, direct senders who aren't contacts, and a contact's direct messages too), as in `message.received`.
     """
 
     message_id: MessageId
     chat_id: ChatId
     chat_type: typing.Optional[ChatType] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
+    Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
     """
 
     group_display_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
+    The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
     """
 
     recipient: typing.Optional[MessageWebhookRecipient] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`, on a message you sent in a direct chat. Who it went to. Omitted for a group chat, and when the address can't be read.
+    Who a message you sent in a direct chat went to. Omitted for a group chat, and when the address can't be read.
     """
 
     phone_number_id: PhoneNumberId
     contact_id: typing.Optional[ContactId] = pydantic.Field(default=None)
     """
-    The contact in a direct chat. For a message you received, its contact; from payload version `2026-10-03` also for a message you sent, the same as `recipient.contact_id`.
+    The contact in a direct chat. For a message you received, its contact; for a message you sent, the same as `recipient.contact_id`.
     """
 
     sender: typing.Optional[MessageSender] = None
     team_member_id: typing.Optional[MessageTeamMemberId] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. The teammate who sent the message; null for a contact's message.
+    The teammate who sent the message; null for a contact's message.
     """
 
     text: typing.Optional[str] = None

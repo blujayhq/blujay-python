@@ -75,6 +75,9 @@ if typing.TYPE_CHECKING:
     from .chat_service import ChatService
     from .chat_type import ChatType
     from .contact import Contact
+    from .contact_assigned_webhook_data import ContactAssignedWebhookData
+    from .contact_assigned_webhook_event import ContactAssignedWebhookEvent
+    from .contact_assigned_webhook_event_api_version import ContactAssignedWebhookEventApiVersion
     from .contact_assignment_action_result import ContactAssignmentActionResult
     from .contact_card_profile import ContactCardProfile
     from .contact_card_profile_photo import ContactCardProfilePhoto
@@ -90,6 +93,10 @@ if typing.TYPE_CHECKING:
     from .contact_suppression import ContactSuppression
     from .contact_suppression_address_type import ContactSuppressionAddressType
     from .contact_tag_action_result import ContactTagActionResult
+    from .contact_tag_added_webhook_data import ContactTagAddedWebhookData
+    from .contact_tag_added_webhook_event import ContactTagAddedWebhookEvent
+    from .contact_tag_added_webhook_event_api_version import ContactTagAddedWebhookEventApiVersion
+    from .contact_webhook_contact import ContactWebhookContact
     from .direct_chat_participant import DirectChatParticipant
     from .direct_chat_participant_type import DirectChatParticipantType
     from .error_envelope import ErrorEnvelope
@@ -273,6 +280,7 @@ if typing.TYPE_CHECKING:
         ReactionAddedEvent,
         ReactionRemovedEvent,
     )
+    from .webhook_event_payload_version import WebhookEventPayloadVersion
     from .webhook_event_type import WebhookEventType
     from .webhook_payload_version import WebhookPayloadVersion
     from .webhook_phone_number_filter import (
@@ -366,6 +374,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChatService": ".chat_service",
     "ChatType": ".chat_type",
     "Contact": ".contact",
+    "ContactAssignedWebhookData": ".contact_assigned_webhook_data",
+    "ContactAssignedWebhookEvent": ".contact_assigned_webhook_event",
+    "ContactAssignedWebhookEventApiVersion": ".contact_assigned_webhook_event_api_version",
     "ContactAssignmentActionResult": ".contact_assignment_action_result",
     "ContactCardProfile": ".contact_card_profile",
     "ContactCardProfilePhoto": ".contact_card_profile_photo",
@@ -381,6 +392,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ContactSuppression": ".contact_suppression",
     "ContactSuppressionAddressType": ".contact_suppression_address_type",
     "ContactTagActionResult": ".contact_tag_action_result",
+    "ContactTagAddedWebhookData": ".contact_tag_added_webhook_data",
+    "ContactTagAddedWebhookEvent": ".contact_tag_added_webhook_event",
+    "ContactTagAddedWebhookEventApiVersion": ".contact_tag_added_webhook_event_api_version",
+    "ContactWebhookContact": ".contact_webhook_contact",
     "DirectChatParticipant": ".direct_chat_participant",
     "DirectChatParticipantType": ".direct_chat_participant_type",
     "ErrorEnvelope": ".error_envelope",
@@ -540,6 +555,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookEnvelope": ".webhook_envelope",
     "WebhookEnvelopeApiVersion": ".webhook_envelope_api_version",
     "WebhookEvent": ".webhook_event",
+    "WebhookEventPayloadVersion": ".webhook_event_payload_version",
     "WebhookEventType": ".webhook_event_type",
     "CallEndedEvent": ".webhook_event",
     "CallRecordingReadyEvent": ".webhook_event",
@@ -677,6 +693,9 @@ __all__ = [
     "ChatService",
     "ChatType",
     "Contact",
+    "ContactAssignedWebhookData",
+    "ContactAssignedWebhookEvent",
+    "ContactAssignedWebhookEventApiVersion",
     "ContactAssignmentActionResult",
     "ContactCardProfile",
     "ContactCardProfilePhoto",
@@ -692,6 +711,10 @@ __all__ = [
     "ContactSuppression",
     "ContactSuppressionAddressType",
     "ContactTagActionResult",
+    "ContactTagAddedWebhookData",
+    "ContactTagAddedWebhookEvent",
+    "ContactTagAddedWebhookEventApiVersion",
+    "ContactWebhookContact",
     "DirectChatParticipant",
     "DirectChatParticipantType",
     "ErrorEnvelope",
@@ -851,6 +874,7 @@ __all__ = [
     "WebhookEnvelope",
     "WebhookEnvelopeApiVersion",
     "WebhookEvent",
+    "WebhookEventPayloadVersion",
     "WebhookEventType",
     "CallEndedEvent",
     "CallRecordingReadyEvent",

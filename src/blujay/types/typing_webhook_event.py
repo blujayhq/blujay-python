@@ -10,7 +10,7 @@ from .event_id import EventId
 from .trace_id import TraceId
 from .typing_webhook_data import TypingWebhookData
 from .typing_webhook_event_api_version import TypingWebhookEventApiVersion
-from .webhook_payload_version import WebhookPayloadVersion
+from .webhook_event_payload_version import WebhookEventPayloadVersion
 from .webhook_subscription_id import WebhookSubscriptionId
 from .workspace_id import WorkspaceId
 
@@ -21,7 +21,7 @@ class TypingWebhookEvent(UncheckedBaseModel):
     """
 
     api_version: TypingWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId

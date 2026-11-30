@@ -12,7 +12,7 @@ from .reaction_sticker import ReactionSticker
 
 class ReactionWebhookDataReaction(UncheckedBaseModel):
     """
-    The reaction. From webhook version `2026-10-30`, contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`; subscriptions pinned to earlier versions receive only the six standard tapbacks here, and the others as `message.received`.
+    The reaction. Contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`.
     """
 
     type: ReactionKind

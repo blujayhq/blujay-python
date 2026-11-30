@@ -13,11 +13,11 @@ from .typing_webhook_participant import TypingWebhookParticipant
 
 class TypingWebhookData(UncheckedBaseModel):
     """
-    Someone started or stopped typing in a direct iMessage chat, or, from payload version `2026-10-03`, in an iMessage group.
+    Someone started or stopped typing in a direct iMessage chat or an iMessage group.
 
     `occurred_at` is when Blujay saw the indicator, not when the person pressed a key. Both start and stop events expire 60 seconds after `occurred_at`. While someone keeps typing you may get more start events, and a stop isn't guaranteed. Events can also arrive out of order. For each `chat_id` and `phone_number_id`, ignore expired or older events, and let a stop win a tie. Redelivering an event never extends its expiry.
 
-    Direct-chat events have the same shape on every payload version and never include `participants`.
+    Direct-chat events never include `participants`.
     """
 
     chat_id: ChatId

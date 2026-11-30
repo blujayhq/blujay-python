@@ -2,6 +2,4 @@
 
 import typing
 
-WebhookPayloadVersion = typing.Union[
-    typing.Literal["2026-06-14", "2026-08-01", "2026-08-20", "2026-09-02", "2026-10-03", "2026-10-30"], typing.Any
-]
+WebhookPayloadVersion = typing.Union[typing.Literal["2026-12-01"], typing.Any]

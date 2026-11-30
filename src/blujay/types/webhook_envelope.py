@@ -9,15 +9,15 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .event_id import EventId
 from .trace_id import TraceId
 from .webhook_envelope_api_version import WebhookEnvelopeApiVersion
+from .webhook_event_payload_version import WebhookEventPayloadVersion
 from .webhook_event_type import WebhookEventType
-from .webhook_payload_version import WebhookPayloadVersion
 from .webhook_subscription_id import WebhookSubscriptionId
 from .workspace_id import WorkspaceId
 
 
 class WebhookEnvelope(UncheckedBaseModel):
     api_version: WebhookEnvelopeApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_type: WebhookEventType
     event_id: EventId
     created_at: dt.datetime
@@ -34,11 +34,12 @@ class WebhookEnvelope(UncheckedBaseModel):
 
     data: typing.Dict[str, typing.Any] = pydantic.Field()
     """
-    The event's details. The shape depends on `event_type` and the subscription's payload version.
-    - Message events on version `2026-09-02` and later include `parts`. A media part gives the `attachment_id`, file details and a `download_url`.
-    - `message.received` events for group messages, and for direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), include `sender` on every version. From version `2026-10-03`, a contact's direct messages include `sender` too, with the same `contact_id`. Check `sender.type` to skip `short_code` alerts.
-    - Version `2026-10-03` adds `reply_to` to every message event (the same object as in message reads, or null). Earlier versions never include it.
-    - `message.failed` events may include a `failure_code` you can act on. On version `2026-08-01` and later they also include `failure` with a `code` and a readable `reason`. `failure.code` is one of `network_rejected` (the messaging network rejected the message), `service_mismatch`, `sender_unavailable`, `sender_retired`, `recipient_unavailable`, `reply_requires_imessage`, `dispatch_unavailable`, `unsupported_content` (content the selected service can't send, such as a file type or size it doesn't carry) or `delivery_failed`.
+    The event's details. The shape depends on `event_type`.
+    - Message events include `parts`. A media part gives the `attachment_id`, file details and a `download_url`.
+    - `message.received` events for group messages, and for direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), include `sender`. A contact's direct messages include `sender` too, with the same `contact_id`. Check `sender.type` to skip `short_code` alerts.
+    - Every message event includes `reply_to` (the same object as in message reads, or null).
+    - `message.failed` events may include a `failure_code` you can act on. They also include `failure` with a `code` and a readable `reason`. `failure.code` is one of `network_rejected` (the messaging network rejected the message), `service_mismatch`, `sender_unavailable`, `sender_retired`, `recipient_unavailable`, `reply_requires_imessage`, `dispatch_unavailable`, `unsupported_content` (content the selected service can't send, such as a file type or size it doesn't carry) or `delivery_failed`.
+    - `contact.tag_added` and `contact.assigned` include the `contact` as `GET /v1/contacts/{contact_id}` returns it, with `first_name`, `last_name` and `company` when it has them.
     """
 
     if IS_PYDANTIC_V2:

@@ -25,19 +25,19 @@ from .phone_number_id import PhoneNumberId
 
 class MessageReceivedWebhookData(UncheckedBaseModel):
     """
-    Direct messages from a contact include `contact_id`, and from payload version `2026-10-03` also `sender` with the chat's phone number or email address and the same `contact_id`. Only a top-level `contact_id` marks a contact's direct message; don't treat `sender` as meaning a group. Group messages, and direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), identify who sent them in `sender` and don't include a top-level `contact_id`. Other fields follow the subscription's payload version. `message.received` is sent once per new message; older messages Blujay imports later don't trigger it.
+    Direct messages from a contact include `contact_id`, and also `sender` with the chat's phone number or email address and the same `contact_id` (just `contact_id` when Blujay can't read the address). Only a top-level `contact_id` marks a contact's direct message; don't treat `sender` as meaning a group. Group messages, and direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), identify who sent them in `sender` and don't include a top-level `contact_id`. `message.received` is sent once per new message; older messages Blujay imports later don't trigger it.
     """
 
     message_id: MessageId
     chat_id: ChatId
     chat_type: typing.Optional[ChatType] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
+    Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`.
     """
 
     group_display_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
+    The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name.
     """
 
     phone_number_id: PhoneNumberId
@@ -45,7 +45,7 @@ class MessageReceivedWebhookData(UncheckedBaseModel):
     sender: typing.Optional[MessageSender] = None
     team_member_id: typing.Optional[MessageTeamMemberId] = pydantic.Field(default=None)
     """
-    From payload version `2026-10-03`. Always null on `message.received`.
+    Always null on `message.received`.
     """
 
     status: typing.Optional[MessageReceivedWebhookDataStatus] = None
@@ -56,17 +56,13 @@ class MessageReceivedWebhookData(UncheckedBaseModel):
 
     parts: typing.Optional[typing.List[MessageOutputPart]] = pydantic.Field(default=None)
     """
-    The message's content, on every payload version. A media part gives the `attachment_id`, file details and a `download_url` from version `2026-09-02`.
+    The message's content. A media part gives the `attachment_id`, file details and a `download_url`.
     """
 
-    direction: typing.Optional[MessageReceivedWebhookDataDirection] = pydantic.Field(default=None)
-    """
-    From payload version `2026-08-01`, as are the services, timestamps, `failure` and `degradations`.
-    """
-
+    direction: typing.Optional[MessageReceivedWebhookDataDirection] = None
     requested_service: typing.Optional[MessageReceivedWebhookDataRequestedService] = pydantic.Field(default=None)
     """
-    On payload version `2026-08-01`, the service the message arrived on. From `2026-08-20`, the service you asked for, so null for a message you received.
+    The service you asked for, so null for a message you received.
     """
 
     service: typing.Optional[MessageReceivedWebhookDataService] = pydantic.Field(default=None)
@@ -80,10 +76,7 @@ class MessageReceivedWebhookData(UncheckedBaseModel):
     failed_at: typing.Optional[dt.datetime] = None
     failure: typing.Optional[MessageFailure] = None
     degradations: typing.Optional[typing.List[MessageDegradation]] = None
-    reply_to: typing.Optional[MessageReplyToInfo] = pydantic.Field(default=None)
-    """
-    From payload version `2026-10-03`.
-    """
+    reply_to: typing.Optional[MessageReplyToInfo] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

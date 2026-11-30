@@ -87,10 +87,11 @@ class VerifyWebhookTest(unittest.TestCase):
         from blujay.webhooks import _EVENT_MODELS
 
         self.assertTrue(set(typing.get_args(typing.get_args(WebhookSubscribableEventType)[0])) <= set(_EVENT_MODELS))
-        body = json.dumps(dict(json.loads(V["body"]), event_type="contact.assigned", data={"contact": {"contact_id": "contact_1"}}))
+        body = json.dumps(dict(json.loads(V["body"]), event_type="contact.assigned", data={"contact": {"contact_id": "contact_1", "company": "Acme"}}))
         event = verify(body, self._signed(body))
         self.assertIs(type(event), _EVENT_MODELS["contact.assigned"])
-        self.assertEqual(event.data["contact"]["contact_id"], "contact_1")
+        self.assertEqual(event.data.contact.contact_id, "contact_1")
+        self.assertEqual(event.data.contact.company, "Acme")
 
     def test_unknown_event_type_keeps_its_data(self):
         body = json.dumps(dict(json.loads(V["body"]), event_type="message.teleported", data={"chat_id": "chat_x"}))

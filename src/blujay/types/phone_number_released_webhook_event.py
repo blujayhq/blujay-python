@@ -10,7 +10,7 @@ from .event_id import EventId
 from .phone_number_released_webhook_data import PhoneNumberReleasedWebhookData
 from .phone_number_released_webhook_event_api_version import PhoneNumberReleasedWebhookEventApiVersion
 from .trace_id import TraceId
-from .webhook_payload_version import WebhookPayloadVersion
+from .webhook_event_payload_version import WebhookEventPayloadVersion
 from .webhook_subscription_id import WebhookSubscriptionId
 from .workspace_id import WorkspaceId
 
@@ -21,7 +21,7 @@ class PhoneNumberReleasedWebhookEvent(UncheckedBaseModel):
     """
 
     api_version: PhoneNumberReleasedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId

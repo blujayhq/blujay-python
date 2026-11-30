@@ -2,6 +2,13 @@
 
 All notable changes to this library are listed here. It follows [semantic versioning](https://semver.org).
 
+## 2.0.0 (2026-11-30)
+
+A breaking release: older webhook payload versions are gone, and contact event data is typed.
+
+- Webhooks have one payload version, `2026-12-01`. `WebhookPayloadVersion` lists only it; the API no longer accepts the older versions. An event's `webhook_version` is now a string (`WebhookEventPayloadVersion`), because an older event delivered again keeps its original version.
+- `contact.tag_added` and `contact.assigned` events are typed (`ContactTagAddedEvent`, `ContactAssignedEvent`), and their `contact` includes `first_name`, `last_name` and `company`. Read it as `event.data.contact` (it was a plain dict).
+
 ## 1.2.0 (2026-11-27)
 
 - Contacts have a `company`. Set it when you create, update or import a contact, and search matches it.

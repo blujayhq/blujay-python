@@ -13,6 +13,10 @@ from .call_ended_webhook_data import CallEndedWebhookData
 from .call_ended_webhook_event_api_version import CallEndedWebhookEventApiVersion
 from .call_recording_ready_webhook_data import CallRecordingReadyWebhookData
 from .call_recording_ready_webhook_event_api_version import CallRecordingReadyWebhookEventApiVersion
+from .contact_assigned_webhook_data import ContactAssignedWebhookData
+from .contact_assigned_webhook_event_api_version import ContactAssignedWebhookEventApiVersion
+from .contact_tag_added_webhook_data import ContactTagAddedWebhookData
+from .contact_tag_added_webhook_event_api_version import ContactTagAddedWebhookEventApiVersion
 from .event_id import EventId
 from .generic_webhook_event_api_version import GenericWebhookEventApiVersion
 from .group_name_webhook_data import GroupNameWebhookData
@@ -36,7 +40,7 @@ from .reaction_webhook_event_api_version import ReactionWebhookEventApiVersion
 from .trace_id import TraceId
 from .typing_webhook_data import TypingWebhookData
 from .typing_webhook_event_api_version import TypingWebhookEventApiVersion
-from .webhook_payload_version import WebhookPayloadVersion
+from .webhook_event_payload_version import WebhookEventPayloadVersion
 from .webhook_subscription_id import WebhookSubscriptionId
 from .workspace_id import WorkspaceId
 
@@ -48,7 +52,7 @@ class CallEndedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["call.ended"] = "call.ended"
     api_version: CallEndedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -73,7 +77,7 @@ class CallRecordingReadyEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["call.recording_ready"] = "call.recording_ready"
     api_version: CallRecordingReadyWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -98,7 +102,7 @@ class MessageAcceptedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.accepted"] = "message.accepted"
     api_version: MessageLifecycleWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -123,7 +127,7 @@ class MessageSentEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.sent"] = "message.sent"
     api_version: MessageLifecycleWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -148,7 +152,7 @@ class MessageDeliveredEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.delivered"] = "message.delivered"
     api_version: MessageLifecycleWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -173,7 +177,7 @@ class MessageReadEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.read"] = "message.read"
     api_version: MessageLifecycleWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -198,7 +202,7 @@ class MessageFailedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.failed"] = "message.failed"
     api_version: MessageLifecycleWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -223,7 +227,7 @@ class ReactionAddedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["reaction.added"] = "reaction.added"
     api_version: ReactionWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -248,7 +252,7 @@ class ReactionRemovedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["reaction.removed"] = "reaction.removed"
     api_version: ReactionWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -273,7 +277,7 @@ class MessageReceivedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.received"] = "message.received"
     api_version: MessageReceivedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -298,7 +302,7 @@ class ChatTypingIndicatorStartedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["chat.typing_indicator.started"] = "chat.typing_indicator.started"
     api_version: TypingWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -323,7 +327,7 @@ class ChatTypingIndicatorStoppedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["chat.typing_indicator.stopped"] = "chat.typing_indicator.stopped"
     api_version: TypingWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -348,7 +352,7 @@ class ParticipantAddedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["participant.added"] = "participant.added"
     api_version: GroupParticipantWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -373,7 +377,7 @@ class ParticipantRemovedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["participant.removed"] = "participant.removed"
     api_version: GroupParticipantWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -398,7 +402,7 @@ class ChatGroupNameUpdatedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["chat.group_name_updated"] = "chat.group_name_updated"
     api_version: GroupNameWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -423,7 +427,7 @@ class MessageEditedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.edited"] = "message.edited"
     api_version: MessageEditedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -448,7 +452,7 @@ class MessageUnsentEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["message.unsent"] = "message.unsent"
     api_version: MessageUnsentWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -473,7 +477,7 @@ class PhoneNumberAssignedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["phone_number.assigned"] = "phone_number.assigned"
     api_version: PhoneNumberAssignedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -498,13 +502,63 @@ class PhoneNumberReleasedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["phone_number.released"] = "phone_number.released"
     api_version: PhoneNumberReleasedWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
     workspace_id: WorkspaceId
     subscription_id: WebhookSubscriptionId
     data: PhoneNumberReleasedWebhookData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ContactTagAddedEvent(UncheckedBaseModel):
+    """
+    A webhook event. Check `event_type` to know the shape of `data`.
+    """
+
+    event_type: typing.Literal["contact.tag_added"] = "contact.tag_added"
+    api_version: ContactTagAddedWebhookEventApiVersion
+    webhook_version: WebhookEventPayloadVersion
+    event_id: EventId
+    created_at: dt.datetime
+    trace_id: TraceId
+    workspace_id: WorkspaceId
+    subscription_id: WebhookSubscriptionId
+    data: ContactTagAddedWebhookData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ContactAssignedEvent(UncheckedBaseModel):
+    """
+    A webhook event. Check `event_type` to know the shape of `data`.
+    """
+
+    event_type: typing.Literal["contact.assigned"] = "contact.assigned"
+    api_version: ContactAssignedWebhookEventApiVersion
+    webhook_version: WebhookEventPayloadVersion
+    event_id: EventId
+    created_at: dt.datetime
+    trace_id: TraceId
+    workspace_id: WorkspaceId
+    subscription_id: WebhookSubscriptionId
+    data: ContactAssignedWebhookData
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -523,57 +577,7 @@ class PhoneNumberStatusUpdatedEvent(UncheckedBaseModel):
 
     event_type: typing.Literal["phone_number.status_updated"] = "phone_number.status_updated"
     api_version: GenericWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
-    event_id: EventId
-    created_at: dt.datetime
-    trace_id: TraceId
-    workspace_id: WorkspaceId
-    subscription_id: WebhookSubscriptionId
-    data: typing.Dict[str, typing.Any]
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
-class ContactTagAddedEvent(UncheckedBaseModel):
-    """
-    A webhook event. Check `event_type` to know the shape of `data`.
-    """
-
-    event_type: typing.Literal["contact.tag_added"] = "contact.tag_added"
-    api_version: GenericWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
-    event_id: EventId
-    created_at: dt.datetime
-    trace_id: TraceId
-    workspace_id: WorkspaceId
-    subscription_id: WebhookSubscriptionId
-    data: typing.Dict[str, typing.Any]
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
-class ContactAssignedEvent(UncheckedBaseModel):
-    """
-    A webhook event. Check `event_type` to know the shape of `data`.
-    """
-
-    event_type: typing.Literal["contact.assigned"] = "contact.assigned"
-    api_version: GenericWebhookEventApiVersion
-    webhook_version: WebhookPayloadVersion
+    webhook_version: WebhookEventPayloadVersion
     event_id: EventId
     created_at: dt.datetime
     trace_id: TraceId
@@ -612,9 +616,9 @@ WebhookEvent = typing_extensions.Annotated[
         MessageUnsentEvent,
         PhoneNumberAssignedEvent,
         PhoneNumberReleasedEvent,
-        PhoneNumberStatusUpdatedEvent,
         ContactTagAddedEvent,
         ContactAssignedEvent,
+        PhoneNumberStatusUpdatedEvent,
     ],
     UnionMetadata(discriminant="event_type"),
 ]

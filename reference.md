@@ -3867,7 +3867,7 @@ client.webhook_subscriptions.create(
 <dl>
 <dd>
 
-**webhook_version:** `typing.Optional[WebhookPayloadVersion]` — The payload version for this subscription's events. When omitted, new subscriptions use `2026-10-30`, which reports contacts' emoji reactions and stickers as reaction events and otherwise matches `2026-10-03`. Existing subscriptions keep their version until you change it.
+**webhook_version:** `typing.Optional[WebhookPayloadVersion]` — The payload version for this subscription's events. When omitted, new subscriptions use `2026-12-01`, the only version.
     
 </dd>
 </dl>
